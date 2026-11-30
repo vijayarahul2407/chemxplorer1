@@ -1,0 +1,446 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Chem Lab</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef3fb;--card:rgba(255,255,255,.78);--tx:#101a2b;--mu:#5a6678;--ac:#2563eb;--ac2:#06b6d4;--bd:rgba(20,40,80,.12);--vw:#0a1224;--sh:0 8px 28px rgba(20,40,90,.10)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#080d18;--card:rgba(24,32,50,.72);--tx:#e9eefb;--mu:#98a4bc;--bd:rgba(255,255,255,.10);--vw:#050912;--sh:0 8px 28px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#080d18;--card:rgba(24,32,50,.72);--tx:#e9eefb;--mu:#98a4bc;--bd:rgba(255,255,255,.10);--vw:#050912;--sh:0 8px 28px rgba(0,0,0,.45)}
+:root[data-pal="sunset"]{--ac:#f2540b;--ac2:#f5b700}
+:root[data-pal="forest"]{--ac:#16a34a;--ac2:#84cc16}
+:root[data-pal="violet"]{--ac:#7c3aed;--ac2:#ec4899}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45;background:radial-gradient(900px 500px at 10% -5%,color-mix(in srgb,var(--ac) 22%,transparent),transparent 60%),radial-gradient(800px 500px at 100% 0,color-mix(in srgb,var(--ac2) 20%,transparent),transparent 60%),var(--bg);background-attachment:fixed}
+.w{max-width:780px;margin:0 auto;padding:14px}
+h1{font-size:24px;margin:0;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;letter-spacing:-.3px}h2{font-size:17px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:var(--sh);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+input,button{font:inherit}
+input{width:100%;padding:11px;border:1px solid var(--bd);border-radius:12px;background:color-mix(in srgb,var(--card) 60%,transparent);color:var(--tx);margin:6px 0 10px}
+input:focus,select:focus{outline:2px solid var(--ac);outline-offset:1px}
+button{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0;border-radius:12px;padding:9px 14px;cursor:pointer;font-weight:600;transition:transform .12s,box-shadow .12s}
+button:hover{transform:translateY(-1px);box-shadow:0 4px 14px color-mix(in srgb,var(--ac) 35%,transparent)}
+button.g{background:transparent;color:var(--tx);border:1px solid var(--bd);font-weight:500;box-shadow:none}
+button.on{outline:2px solid var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent)}
+select{color-scheme:inherit}
+.pal{display:flex;gap:6px;align-items:center}.pal i{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid var(--card);box-shadow:0 0 0 1px var(--bd)}.pal i.on{box-shadow:0 0 0 2px var(--tx)}
+.bar{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:8px 0 4px}.bar span{display:block;height:100%}
+.sl{width:100%;accent-color:var(--ac);padding:0;margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.big{font-size:20px;font-weight:700}
+.stat{display:flex;gap:10px;flex-wrap:wrap}.stat div{flex:1;min-width:90px;border:1px solid var(--bd);border-radius:12px;padding:8px 10px}.stat b{display:block;font-size:18px}
+th{text-align:left;font-size:13px;color:var(--mu)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.chip{white-space:nowrap}
+#view{height:300px;background:var(--vw);border-radius:12px;position:relative;touch-action:none;overflow:hidden}
+#view canvas{width:100%;height:100%;display:block}
+#lab{position:absolute;left:8px;bottom:6px;font-size:12px;color:#9fb3c8}
+table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px solid var(--bd);vertical-align:top}td:first-child{color:var(--mu);width:40%}
+.hide{display:none!important}#d2{height:300px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}.mu{color:var(--mu);font-size:13px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.ok{background:#1b8a4b}.bad{background:#c0392b}
+</style>
+<div class="w">
+
+<div id="login" class="card" style="margin-top:8vh">
+<h1>⚗️ Chem Lab</h1><p class="mu">Explore compounds in 3D and 2D. Please register to start.</p>
+<label>Student name</label><input id="nm" placeholder="Your full name" autocomplete="name">
+<label>College name</label><input id="cl" placeholder="e.g. SRM University College, Tiruchirappalli" autocomplete="organization"><label>Student registration number</label><input id="rg" placeholder="e.g. 2024AIML001">
+<div id="er" class="mu" style="color:#c0392b"></div>
+<button id="go">Start exploring</button></div>
+
+<div id="app" class="hide">
+<div class="row" style="justify-content:space-between;margin-bottom:10px">
+<div><h1>⚗️ Chem Lab</h1><div class="mu" id="who"></div></div>
+<div class="row"><div class="pal" id="pal"><i data-p="ocean" style="background:linear-gradient(135deg,#2563eb,#06b6d4)" title="Ocean"></i><i data-p="sunset" style="background:linear-gradient(135deg,#f2540b,#f5b700)" title="Sunset"></i><i data-p="forest" style="background:linear-gradient(135deg,#16a34a,#84cc16)" title="Forest"></i><i data-p="violet" style="background:linear-gradient(135deg,#7c3aed,#ec4899)" title="Violet"></i></div><button class="g" id="th">🌓</button><button class="g" id="out">Log out</button></div></div>
+
+<div class="card"><input id="q" placeholder="Search compound or formula…" style="margin:0 0 8px"><select id="sel" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);margin-bottom:8px"></select><div class="row" style="margin-bottom:8px"><button class="g on sf" data-s="">All</button><button class="g sf" data-s="Gas">💨 Gas</button><button class="g sf" data-s="Liquid">💧 Liquid</button><button class="g sf" data-s="Solid">🧊 Solid</button><button id="rnd" style="margin-left:auto">🎲 Surprise me</button></div><div class="mu" id="cnt" style="margin-bottom:6px"></div><div class="chips" id="chips"></div></div>
+
+<div class="card"><div class="row" style="justify-content:space-between"><h2 id="cn" style="margin:0"></h2><button class="g" id="fav">☆ Save</button></div>
+<div class="mu" id="cf" style="margin:2px 0 10px"></div>
+<div class="row" style="margin-bottom:8px"><button class="g on" id="v3">3D model</button><button class="g" id="v2">2D structure</button></div><div id="view"><div id="lab">Drag to rotate · pinch/scroll to zoom</div></div><div id="d2" class="hide"></div>
+<div class="row" style="margin-top:10px">
+<button class="g on" id="b1">Ball &amp; stick</button><button class="g" id="b2">Space-fill</button>
+<button class="g on" id="b3">Auto-spin</button><button class="g" id="b4">Labels</button></div>
+<div id="lg" class="mu" style="margin-top:8px"></div></div>
+
+<div class="card"><h2>Details</h2><table id="tb"></table></div>
+<div class="card"><h2>📊 Composition by mass</h2><div id="cmp"></div></div>
+<div class="card"><h2>🌡️ Temperature simulator</h2><div class="mu">Slide the temperature to see which state this compound is in.</div><input type="range" class="sl" id="tmp" min="-273" max="3000" value="25"><div class="row" style="justify-content:space-between"><span class="big" id="tmv"></span><span class="big" id="tms"></span></div><div class="mu" id="tmn"></div></div>
+<div class="card"><h2>⚖️ Mole calculator</h2><div class="mu">Type a mass or an amount in moles; the other fills in automatically.</div><div class="two"><div><label class="mu">Mass (g)</label><input id="mg" type="number" step="any" min="0" placeholder="e.g. 18"></div><div><label class="mu">Amount (mol)</label><input id="mm" type="number" step="any" min="0" placeholder="e.g. 1"></div></div><div class="stat"><div><span class="mu">Molecules</span><b id="mnum">—</b></div><div><span class="mu">Molar mass</span><b id="mmm">—</b></div></div></div>
+<div class="card"><h2>🔀 Compare compounds</h2><select id="cps" style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)"></select><div id="cpr" style="margin-top:8px"></div></div>
+<div class="card"><h2>Uses &amp; fun fact</h2><div id="us"></div></div>
+<div class="card"><h2>🧪 Mix with another chemical</h2><div class="mu" id="mxh" style="margin-bottom:8px"></div><div class="chips" id="mxc"></div><select id="mxs" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);margin-top:6px"></select><div id="mxr"></div><p class="mu" style="margin:10px 0 0">For learning only. Never mix chemicals at home; do lab work with your teacher’s supervision.</p></div>
+<div class="card"><h2>📄 Lab manual</h2><p class="mu" style="margin:0 0 8px">Saves only the compound you have selected, with its details and mixing reactions. Take the quiz to add your score.</p><div class="row"><button id="dl">⬇ Download (.html)</button><button class="g" id="dm">⬇ Text (.md)</button><button class="g" id="dv">👁 Show / copy text</button></div><p class="mu" id="dlmsg"></p><textarea id="dtx" class="hide" readonly style="width:100%;height:220px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);padding:8px;font-size:13px"></textarea></div>
+<div class="card"><h2>⭐ Saved &amp; recent</h2><div id="hist" class="mu">Nothing yet.</div></div>
+<div class="card"><h2>🧠 Quiz &amp; lab manual</h2><p class="mu" style="margin:0 0 8px">Take the quiz to add your score to your lab manual (see the Lab manual card above).</p><div id="qz"><button id="qs">Start quiz</button></div></div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const EL={H:[0xffffff,.3],C:[0x444b55,.5],O:[0xe03a3a,.48],N:[0x3a6fe0,.5],Cl:[0x3ec74f,.62],F:[0x90e050,.42],S:[0xe6c229,.62],P:[0xff8000,.6],Br:[0xa62929,.7],I:[0x940094,.8],Na:[0xab5cf2,.75],K:[0x8f40d4,.9],Ca:[0x3dff00,.85],Mg:[0x8aff00,.75],Cu:[0xc88033,.7]};
+function ring(){const a=[],b=[];for(let i=0;i<6;i++){const t=i*Math.PI/3;a.push(["C",1.4*Math.cos(t),1.4*Math.sin(t),0]);b.push([i,(i+1)%6,i%2?1:2]);}
+for(let i=0;i<6;i++){const t=i*Math.PI/3;a.push(["H",2.48*Math.cos(t),2.48*Math.sin(t),0]);b.push([i,6+i,1]);}return{a,b};}
+const bz=ring();
+const D=[
+{n:"Water",f:"H₂O",m:"18.015 g/mol",t:"Inorganic, polar molecule",s:"Liquid",mp:"0 °C",bp:"100 °C",g:"Bent, 104.5°",u:"Drinking, solvent, life processes, cooling.",x:"Water is densest at 4 °C, so ice floats.",
+a:[["O",0,0,0],["H",.76,.59,0],["H",-.76,.59,0]],b:[[0,1,1],[0,2,1]]},
+{n:"Carbon dioxide",f:"CO₂",m:"44.01 g/mol",t:"Inorganic, non-polar molecule",s:"Gas",mp:"−78.5 °C (sublimes)",bp:"—",g:"Linear, 180°",u:"Fizzy drinks, fire extinguishers, photosynthesis, dry ice.",x:"Solid CO₂ (dry ice) turns directly into gas.",
+a:[["C",0,0,0],["O",1.16,0,0],["O",-1.16,0,0]],b:[[0,1,2],[0,2,2]]},
+{n:"Methane",f:"CH₄",m:"16.04 g/mol",t:"Organic, alkane",s:"Gas",mp:"−182 °C",bp:"−162 °C",g:"Tetrahedral, 109.5°",u:"Natural gas fuel, cooking, power generation.",x:"Methane is a potent greenhouse gas.",
+a:[["C",0,0,0],["H",.63,.63,.63],["H",-.63,-.63,.63],["H",-.63,.63,-.63],["H",.63,-.63,-.63]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]},
+{n:"Ammonia",f:"NH₃",m:"17.03 g/mol",t:"Inorganic, base",s:"Gas",mp:"−77.7 °C",bp:"−33.3 °C",g:"Trigonal pyramidal, 107°",u:"Fertilisers, cleaning products, refrigeration.",x:"Made industrially by the Haber process.",
+a:[["N",0,.3,0],["H",.94,-.1,0],["H",-.47,-.1,.81],["H",-.47,-.1,-.81]],b:[[0,1,1],[0,2,1],[0,3,1]]},
+{n:"Ethanol",f:"C₂H₅OH",m:"46.07 g/mol",t:"Organic, alcohol",s:"Liquid",mp:"−114 °C",bp:"78 °C",g:"Tetrahedral around each C",u:"Fuel blends, sanitiser, solvent, beverages.",x:"Made by fermentation of sugars by yeast.",
+a:[["C",0,0,0],["C",1.52,0,0],["O",2,1.35,0],["H",2.95,1.35,.1],["H",-.37,1.03,0],["H",-.37,-.51,.89],["H",-.37,-.51,-.89],["H",1.89,-.52,.89],["H",1.89,-.52,-.89]],b:[[0,1,1],[1,2,1],[2,3,1],[0,4,1],[0,5,1],[0,6,1],[1,7,1],[1,8,1]]},
+{n:"Ethene",f:"C₂H₄",m:"28.05 g/mol",t:"Organic, alkene",s:"Gas",mp:"−169 °C",bp:"−104 °C",g:"Planar, 120°",u:"Making polythene, ripening fruit.",x:"A plant hormone that ripens fruit.",
+a:[["C",.67,0,0],["C",-.67,0,0],["H",1.24,.93,0],["H",1.24,-.93,0],["H",-1.24,.93,0],["H",-1.24,-.93,0]],b:[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]]},
+{n:"Benzene",f:"C₆H₆",m:"78.11 g/mol",t:"Organic, aromatic",s:"Liquid",mp:"5.5 °C",bp:"80 °C",g:"Planar hexagon, 120°",u:"Making plastics, dyes, drugs (handle with care: toxic).",x:"Kekulé reportedly dreamed of a snake biting its tail.",a:bz.a,b:bz.b},
+{n:"Hydrogen chloride",f:"HCl",m:"36.46 g/mol",t:"Inorganic, acid (in water)",s:"Gas",mp:"−114 °C",bp:"−85 °C",g:"Linear",u:"Hydrochloric acid, stomach acid, cleaning.",x:"Your stomach acid is dilute HCl.",
+a:[["H",-.64,0,0],["Cl",.64,0,0]],b:[[0,1,1]]}
+];
+const VAL={C:[4],N:[3],O:[2],S:[2,4,6],P:[3,5],F:[1],Cl:[1],Br:[1],I:[1]},RC={H:.31,C:.76,N:.71,O:.66,F:.57,Cl:1.02,S:1.05,P:1.07,Br:1.2,I:1.39,Na:1.66,K:2.03,Ca:1.76,Mg:1.41,Cu:1.32};
+const MD=`Ethane|C2H6|CC|Gas|-182|-89|Natural gas component, makes ethene
+Propane|C3H8|CCC|Gas|-188|-42|LPG cooking and heating fuel
+Butane|C4H10|CCCC|Gas|-138|-1|Lighter and camping gas
+Pentane|C5H12|CCCCC|Liquid|-130|36|Solvent and blowing agent
+Hexane|C6H14|CCCCCC|Liquid|-95|69|Solvent for extracting edible oils
+Heptane|C7H16|CCCCCCC|Liquid|-91|98|Reference fuel with octane rating zero
+Octane|C8H18|CCCCCCCC|Liquid|-57|126|Main component of petrol
+Cyclohexane|C6H12|C1CCCCC1|Liquid|7|81|Making nylon
+Propene|C3H6|C=CC|Gas|-185|-48|Making polypropylene plastic
+1,3-Butadiene|C4H6|C=CC=C|Gas|-109|-4|Synthetic rubber for tyres
+Isoprene|C5H8|C=CC(C)=C|Liquid|-146|34|Unit of natural rubber
+Ethyne (acetylene)|C2H2|C#C|Gas|—|-84 °C (sublimes)|Welding and cutting torches
+Propyne|C3H4|C#CC|Gas|-103|-23|Specialty fuel
+Toluene|C7H8|CC1=CC=CC=C1|Liquid|-95|111|Paint thinner and solvent
+Styrene|C8H8|C=CC1=CC=CC=C1|Liquid|-31|145|Making polystyrene (thermocol)
+Phenol|C6H6O|OC1=CC=CC=C1|Solid|41|182|Plastics and antiseptics
+Aniline|C6H7N|NC1=CC=CC=C1|Liquid|-6|184|Making dyes
+Nitrobenzene|C6H5NO2|O=N(=O)C1=CC=CC=C1|Liquid|6|211|Making aniline
+Benzoic acid|C7H6O2|OC(=O)C1=CC=CC=C1|Solid|122|250|Food preservative
+Benzaldehyde|C7H6O|O=CC1=CC=CC=C1|Liquid|-26|179|Almond flavour
+Benzyl alcohol|C7H8O|OCC1=CC=CC=C1|Liquid|-15|205|Solvent and perfumes
+Salicylic acid|C7H6O3|OC1=CC=CC=C1C(O)=O|Solid|159|—|Acne treatment, making aspirin
+Vanillin|C8H8O3|COC1=C(O)C=CC(C=O)=C1|Solid|82|285|Vanilla flavour
+Pyridine|C5H5N|C1=CC=NC=C1|Liquid|-42|115|Solvent and chemical intermediate
+Methanol|CH4O|CO|Liquid|-98|65|Solvent and fuel (toxic)
+Isopropanol|C3H8O|CC(C)O|Liquid|-89|82|Rubbing alcohol and disinfectant
+Ethylene glycol|C2H6O2|OCCO|Liquid|-13|197|Car antifreeze
+Propylene glycol|C3H8O2|CC(O)CO|Liquid|-59|188|Food, cosmetics and medicines
+Glycerol|C3H8O3|OCC(O)CO|Liquid|18|290|Soaps, cosmetics and food
+Diethyl ether|C4H10O|CCOCC|Liquid|-116|35|Solvent, once used as anaesthetic
+Formaldehyde|CH2O|C=O|Gas|-92|-19|Preservative and resins
+Acetaldehyde|C2H4O|CC=O|Liquid|-123|20|Making acetic acid
+Acetone|C3H6O|CC(C)=O|Liquid|-95|56|Nail-polish remover
+Formic acid|CH2O2|OC=O|Liquid|8|101|Ant stings, leather tanning
+Acetic acid|C2H4O2|CC(O)=O|Liquid|17|118|Vinegar
+Propanoic acid|C3H6O2|CCC(O)=O|Liquid|-21|141|Food preservative
+Oxalic acid|C2H2O4|OC(=O)C(O)=O|Solid|189 °C (dec.)|—|Rust remover
+Lactic acid|C3H6O3|CC(O)C(O)=O|Liquid|17|—|Sour milk, muscle fatigue
+Citric acid|C6H8O7|OC(=O)CC(O)(CC(O)=O)C(O)=O|Solid|153|—|Lemons and food flavour
+Acrylic acid|C3H4O2|C=CC(O)=O|Liquid|14|141|Making superabsorbent polymers
+Ethyl acetate|C4H8O2|CCOC(C)=O|Liquid|-84|77|Nail polish and glue solvent
+Glycine|C2H5NO2|NCC(O)=O|Solid|233 °C (dec.)|—|Simplest amino acid
+Alanine|C3H7NO2|CC(N)C(O)=O|Solid|258 °C (dec.)|—|Protein building block
+Serine|C3H7NO3|NC(CO)C(O)=O|Solid|228 °C (dec.)|—|Protein building block
+Urea|CH4N2O|NC(N)=O|Solid|133|—|Fertiliser
+Methylamine|CH5N|CN|Gas|-93|-6|Making pesticides and drugs
+Ethylamine|C2H7N|CCN|Gas|-81|17|Chemical intermediate
+Trimethylamine|C3H9N|CN(C)C|Gas|-117|3|Fishy smell
+Ethylenediamine|C2H8N2|NCCN|Liquid|9|117|Making EDTA
+Acetonitrile|C2H3N|CC#N|Liquid|-45|82|Lab solvent
+Acrylonitrile|C3H3N|C=CC#N|Liquid|-84|77|Acrylic fibres
+Dimethylformamide|C3H7NO|CN(C)C=O|Liquid|-61|153|Industrial solvent
+Dimethyl sulfoxide|C2H6OS|CS(C)=O|Liquid|19|189|Solvent
+Methanethiol|CH4S|CS|Gas|-123|6|Smell added to cooking gas
+Aspirin|C9H8O4|CC(=O)OC1=CC=CC=C1C(O)=O|Solid|135|—|Pain relief
+Paracetamol|C8H9NO2|CC(=O)NC1=CC=C(O)C=C1|Solid|169|—|Fever and pain relief
+Glucose|C6H12O6|OCC1OC(O)C(O)C(O)C1O|Solid|146|—|The body’s main energy sugar
+Ascorbic acid (vitamin C)|C6H8O6|OCC(O)C1OC(=O)C(O)=C1O|Solid|190 °C (dec.)|—|Vitamin in citrus fruits
+Chloromethane|CH3Cl|CCl|Gas|-97|-24|Making silicones
+Dichloromethane|CH2Cl2|ClCCl|Liquid|-97|40|Paint stripper
+Chloroform|CHCl3|ClC(Cl)Cl|Liquid|-63|61|Lab solvent
+Carbon tetrachloride|CCl4|ClC(Cl)(Cl)Cl|Liquid|-23|77|Old solvent, now restricted
+Bromomethane|CH3Br|CBr|Gas|-94|4|Fumigant (restricted)
+Tetrafluoroethene|C2F4|FC(F)=C(F)F|Gas|-131|-76|Making Teflon
+Vinyl chloride|C2H3Cl|C=CCl|Gas|-154|-14|PVC pipes
+Chloroethane|C2H5Cl|CCCl|Gas|-139|12|Cooling spray for sports injuries
+Hydrogen fluoride|HF|F|Gas|-84|20|Glass etching
+Hydrogen bromide|HBr|Br|Gas|-87|-67|Making bromide salts
+Hydrogen iodide|HI|I|Gas|-51|-35|Reducing agent
+Hydrogen|H2|[H][H]|Gas|-259|-253|Rocket fuel and fuel cells
+Oxygen|O2|O=O|Gas|-218|-183|Breathing and combustion
+Nitrogen|N2|N#N|Gas|-210|-196|78% of the air
+Chlorine|Cl2|ClCl|Gas|-102|-34|Water disinfection
+Fluorine|F2|FF|Gas|-220|-188|Making fluorine compounds
+Ozone|O3|[O-][O+]=O|Gas|-193|-112|Ozone layer shields UV rays
+Hydrogen peroxide|H2O2|OO|Liquid|-0.4|150|Disinfectant and bleach
+Hydrogen sulfide|H2S|S|Gas|-86|-60|Rotten-egg smell
+Sulfur dioxide|SO2|O=S=O|Gas|-72|-10|Food preservative, causes acid rain
+Sulfur trioxide|SO3|O=S(=O)=O|Liquid|17|45|Making sulfuric acid
+Sulfuric acid|H2SO4|OS(O)(=O)=O|Liquid|10|337|Car batteries and fertilisers
+Nitric acid|HNO3|ON(=O)=O|Liquid|-42|83|Fertilisers and etching
+Phosphoric acid|H3PO4|OP(O)(O)=O|Solid|42|—|Cola drinks and fertilisers
+Hydrogen cyanide|HCN|C#N|Liquid|-13|26|Mining chemicals (very poisonous)
+Carbon monoxide|CO|[C-]#[O+]|Gas|-205|-191|Toxic gas from incomplete burning
+Nitrous oxide|N2O|N#[N+][O-]|Gas|-91|-88|Laughing gas for dentistry
+Nitric oxide|NO|[N]=O|Gas|-164|-152|Signalling molecule in the body
+Phosphine|PH3|P|Gas|-133|-88|Grain fumigant
+Carbon disulfide|CS2|S=C=S|Liquid|-111|46|Making rayon
+Hydrazine|N2H4|NN|Liquid|2|114|Rocket fuel
+Sodium chloride|NaCl|[Na]Cl|Solid|801|1413|Table salt
+Potassium chloride|KCl|[K]Cl|Solid|770|1420|Fertiliser and salt substitute
+Sodium hydroxide|NaOH|[Na]O|Solid|318|1388|Soap making
+Potassium hydroxide|KOH|[K]O|Solid|360|1327|Soft soap and batteries
+Sodium fluoride|NaF|[Na]F|Solid|993|1704|Toothpaste
+Calcium oxide|CaO|[Ca]=O|Solid|2613|2850|Quicklime for cement
+Magnesium oxide|MgO|[Mg]=O|Solid|2852|3600|Antacids and bricks
+Calcium carbonate|CaCO3|O=C1O[Ca]O1|Solid|—|—|Chalk, limestone and marble
+Sodium bicarbonate|NaHCO3|[Na]OC(O)=O|Solid|—|—|Baking soda
+Sodium carbonate|Na2CO3|[Na]OC(=O)O[Na]|Solid|851|—|Washing soda and glass
+Sodium nitrate|NaNO3|[Na]ON(=O)=O|Solid|308|—|Fertiliser
+Copper(II) sulfate|CuSO4|O=S1(=O)O[Cu]O1|Solid|—|—|Blue crystals, pesticide
+Calcium chloride|CaCl2|Cl[Ca]Cl|Solid|772|1935|Road de-icing and drying agent
+Sodium sulfate|Na2SO4|[Na]OS(=O)(=O)O[Na]|Solid|884|1429|Detergents`;
+MD.trim().split("\n").forEach(l=>{const [n,f,k,s,mp,bp,u]=l.split("|"),t=v=>/^-?[\d.]+$/.test(v)?v.replace("-","−")+" °C":v;
+D.push({n,f:f.replace(/\d/g,d=>"₀₁₂₃₄₅₆₇₈₉"[d]),k,s,mp:t(mp),bp:t(bp),g:"See 3D model (approximate)",u,x:"Its 3D shape is computed from the bonding pattern, so angles are approximate."})});
+function parse(s){const a=[],b=[],st=[],rg={};let p=-1,o=1,m;const re=/\[([A-Z][a-z]?)[^\]]*\]|Cl|Br|[CNOSPFIH]|[=#()]|\d/g;
+while(m=re.exec(s)){const t=m[0];if(t==="=")o=2;else if(t==="#")o=3;else if(t==="(")st.push(p);else if(t===")")p=st.pop();
+else if(/\d/.test(t)){if(rg[t]!==undefined){b.push([rg[t],p,1]);delete rg[t]}else rg[t]=p}
+else{a.push({e:m[1]||t,br:!!m[1]});if(p>=0)b.push([p,a.length-1,o]);o=1;p=a.length-1}}
+const sm=a.map(()=>0);b.forEach(([i,j,q])=>{sm[i]+=q;sm[j]+=q});const n=a.length;
+for(let i=0;i<n;i++){if(a[i].br)continue;const v=(VAL[a[i].e]||[0]).find(x=>x>=sm[i]);if(v)for(let h=v-sm[i];h>0;h--){a.push({e:"H"});b.push([i,a.length-1,1])}}
+return{a,b}}
+function embed(a,b){const n=a.length,nb=a.map(()=>[]);b.forEach(([i,j,o])=>{nb[i].push([j,o]);nb[j].push([i,o])});
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647-.5,bx=Math.sqrt(n)*1.5;
+const X=a.map(()=>[rnd()*bx,rnd()*bx,rnd()*bx]),len=(i,j,o)=>RC[a[i].e]+RC[a[j].e]-.1*(o-1),S=[];
+b.forEach(([i,j,o])=>S.push([i,j,len(i,j,o)]));
+a.forEach((_,c)=>{const N=nb[c],nd=N.filter(x=>x[1]===2).length;let th=109.5;
+if(N.length===2)th=N.some(x=>x[1]===3)||(nd===2&&a[c].e==="C")?180:nd?120:a[c].e==="O"?104.5:109.5;else if(N.length===3&&nd)th=120;
+for(let x=0;x<N.length;x++)for(let y=x+1;y<N.length;y++){const l1=len(c,N[x][0],N[x][1]),l2=len(c,N[y][0],N[y][1]);S.push([N[x][0],N[y][0],Math.sqrt(l1*l1+l2*l2-2*l1*l2*Math.cos(th*Math.PI/180))])}});
+const sk=new Set(S.map(s=>Math.min(s[0],s[1])+"_"+Math.max(s[0],s[1])));
+for(let it=0;it<500;it++){const F=X.map(()=>[0,0,0]);
+const ap=(i,j,d,rep)=>{const dx=X[j][0]-X[i][0],dy=X[j][1]-X[i][1],dz=X[j][2]-X[i][2],r=Math.hypot(dx,dy,dz)||1e-3;if(rep&&r>=d)return;const f=(r-d)/r*.3;F[i][0]+=dx*f;F[i][1]+=dy*f;F[i][2]+=dz*f;F[j][0]-=dx*f;F[j][1]-=dy*f;F[j][2]-=dz*f};
+S.forEach(s=>ap(s[0],s[1],s[2]));
+for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(!sk.has(i+"_"+j))ap(i,j,a[i].e==="H"&&a[j].e==="H"?1.4:1.9,true);
+X.forEach((p,i)=>{p[0]+=F[i][0];p[1]+=F[i][1];p[2]+=F[i][2]})}
+return X}
+function pca(X){const n=X.length,m=[0,1,2].map(k=>X.reduce((s,p)=>s+p[k],0)/n);X.forEach(p=>{for(let k=0;k<3;k++)p[k]-=m[k]});
+const C=[0,1,2].map(i=>[0,1,2].map(j=>X.reduce((s,p)=>s+p[i]*p[j],0))),mv=(M,v)=>M.map(r=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2]);
+const pw=M=>{let v=[1,.7,.4];for(let t=0;t<40;t++){const w=mv(M,v),l=Math.hypot(...w)||1;v=w.map(x=>x/l)}return v};
+const v1=pw(C),w1=mv(C,v1),l1=w1[0]*v1[0]+w1[1]*v1[1]+w1[2]*v1[2];
+const v2=pw(C.map((r,i)=>r.map((x,j)=>x-l1*v1[i]*v1[j]))),v3=[v1[1]*v2[2]-v1[2]*v2[1],v1[2]*v2[0]-v1[0]*v2[2],v1[0]*v2[1]-v1[1]*v2[0]];
+return X.map(p=>[v1,v2,v3].map(v=>p[0]*v[0]+p[1]*v[1]+p[2]*v[2]))}
+function ensure(c){if(c.a)return;const {a,b}=parse(c.k),X=pca(embed(a,b));c.a=a.map((o,i)=>[o.e,...X[i]]);c.b=b;
+const el=new Set(c.a.map(x=>x[0])),mt=["Na","K","Ca","Mg","Cu"].some(e=>el.has(e));let ms=0;c.a.forEach(x=>ms+=+AN[x[0]][2]);c.m=ms.toFixed(2)+" g/mol";
+c.t=mt?"Ionic compound":el.has("C")&&(el.has("H")||el.has("Cl")||el.has("F")||el.has("Br"))?"Organic compound":"Inorganic molecule"}
+const $=id=>document.getElementById(id);
+let cur=0,mode=0,spin=true,labels=false,grp,scene,cam,ren,zoom=7,store={};
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return store[k]||null}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){store[k]=v}}
+function showApp(u){$("login").classList.add("hide");$("app").classList.remove("hide");$("who").textContent=u.name+" · Reg: "+u.reg+" · "+(u.college||"");if(!ren)init3d();pick(cur);chips();hist()}
+$("go").onclick=()=>{const n=$("nm").value.trim(),r=$("rg").value.trim(),cl=$("cl").value.trim();
+if(n.length<2)return $("er").textContent="Please enter your name.";
+if(!/^[A-Za-z0-9\-\/]{5,20}$/.test(r))return $("er").textContent="Registration number should be 5–20 letters/digits.";
+if(cl.length<3)return $("er").textContent="Please enter your college name.";const u={name:n,reg:r,college:cl};sv("u",u);showApp(u)};
+$("out").onclick=()=>{sv("u",null);location.reload()};
+$("th").onclick=()=>{const d=document.documentElement,dk=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;d.dataset.theme=dk?"light":"dark"};
+function chips(){const q=$("q").value.toLowerCase();$("chips").innerHTML="";
+let cnt=0;$("sel").innerHTML="";D.forEach((c,i)=>{if(stF&&c.s!==stF)return;if(q&&!(c.n.toLowerCase().includes(q)||c.f.replace(/[₀-₉]/g,d=>"₀₁₂₃₄₅₆₇₈₉".indexOf(d)).toLowerCase().includes(q)))return;const op=document.createElement("option");op.value=i;op.textContent=c.n+" ("+c.f+")";op.selected=i===cur;$("sel").appendChild(op);if(++cnt>8)return;
+const b=document.createElement("button");b.className="g chip"+(i===cur?" on":"");b.textContent=c.n;b.onclick=()=>pick(i);$("chips").appendChild(b)});$("cnt").textContent=cnt+" of "+D.length+" compounds"}
+$("sel").onchange=()=>pick(+$("sel").value);
+$("q").oninput=chips;
+function init3d(){const v=$("view");scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(45,v.clientWidth/v.clientHeight,.1,100);
+ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(v.clientWidth,v.clientHeight);v.appendChild(ren.domElement);
+scene.add(new THREE.AmbientLight(0xffffff,.5));const l=new THREE.DirectionalLight(0xffffff,.95);l.position.set(5,6,8);scene.add(l);const l2=new THREE.DirectionalLight(0x88aaff,.4);l2.position.set(-6,-3,-4);scene.add(l2);
+let dn=false,px=0,py=0,pd=0;const el=ren.domElement;
+el.addEventListener("pointerdown",e=>{dn=true;px=e.clientX;py=e.clientY;el.setPointerCapture(e.pointerId)});
+el.addEventListener("pointerup",()=>dn=false);
+el.addEventListener("pointermove",e=>{if(!dn||!grp)return;grp.rotation.y+=(e.clientX-px)*.01;grp.rotation.x+=(e.clientY-py)*.01;px=e.clientX;py=e.clientY});
+el.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(3,Math.min(14,zoom+e.deltaY*.01))},{passive:false});
+el.addEventListener("touchmove",e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pd)zoom=Math.max(3,Math.min(14,zoom-(d-pd)*.03));pd=d}},{passive:true});
+el.addEventListener("touchend",()=>pd=0);
+addEventListener("resize",()=>{ren.setSize(v.clientWidth,v.clientHeight);cam.aspect=v.clientWidth/v.clientHeight;cam.updateProjectionMatrix()});
+(function loop(){requestAnimationFrame(loop);if(grp&&spin)grp.rotation.y+=.008;cam.position.set(0,0,zoom);ren.render(scene,cam)})()}
+function build(){if(grp)scene.remove(grp);grp=new THREE.Group();const c=D[cur],P=c.a.map(a=>new THREE.Vector3(a[1],a[2],a[3]));
+const ctr=new THREE.Vector3();P.forEach(p=>ctr.add(p));ctr.divideScalar(P.length);P.forEach(p=>p.sub(ctr));
+c.a.forEach((a,i)=>{const [col,r]=EL[a[0]];const s=new THREE.Mesh(new THREE.SphereGeometry(mode?r*2.4:r*.8,32,24),new THREE.MeshPhongMaterial({color:col,shininess:110,specular:0x777777}));s.position.copy(P[i]);grp.add(s)});
+if(!mode)c.b.forEach(([i,j,o])=>{const d=new THREE.Vector3().subVectors(P[j],P[i]),L=d.length(),dir=d.clone().normalize();
+let off=new THREE.Vector3().crossVectors(dir,new THREE.Vector3(0,0,1));if(off.length()<.1)off.crossVectors(dir,new THREE.Vector3(0,1,0));off.normalize().multiplyScalar(.09);
+const offs=o===3?[off.clone().multiplyScalar(1.7),new THREE.Vector3(),off.clone().multiplyScalar(-1.7)]:o===2?[off,off.clone().negate()]:[new THREE.Vector3()];
+offs.forEach(of=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,L,12),new THREE.MeshPhongMaterial({color:0xaab4c0}));
+m.position.copy(P[i]).add(P[j]).multiplyScalar(.5).add(of);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);grp.add(m)})});
+scene.add(grp);
+const used=[...new Set(c.a.map(a=>a[0]))];const nm=new Proxy({},{get:(t,e)=>AN[e]?AN[e][1]:e});
+$("lg").innerHTML=used.map(e=>`<span style="color:#${EL[e][0].toString(16).padStart(6,"0")};filter:${e==="H"?"drop-shadow(0 0 1px #888)":"none"}">●</span> ${e} (${nm[e]})`).join(" &nbsp; ")+(labels?"<br>"+c.a.length+" atoms · "+c.b.length+" bonds":"")}
+function pick(i){cur=i;const c=D[i];ensure(c);$("cn").textContent=c.n;$("cf").textContent=c.f;
+const rows=[["Molar mass",c.m],["Type",c.t],["State (room temp)",c.s],["Melting point",c.mp],["Boiling point",c.bp],["Shape / angle",c.g],["Atoms",c.a.length],["Bonds",c.b.length]];
+$("tb").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
+$("us").innerHTML=`<p style="margin:0 0 6px"><b>Uses:</b> ${c.u}</p><p style="margin:0 0 6px"><b>Did you know?</b> ${c.x}</p>${RL[cur]?'<p style="margin:0"><b>Real-life example:</b> '+RL[cur]+'</p>':""}`;
+let r=ls("r")||[];r=[i,...r.filter(x=>x!==i)].slice(0,5);sv("r",r);
+const f=ls("f")||[];$("fav").textContent=f.includes(i)?"★ Saved":"☆ Save";
+build();if(!$("d2").classList.contains("hide"))$("d2").innerHTML=svg2d(c);chips();hist();mix()}
+$("fav").onclick=()=>{let f=ls("f")||[];f=f.includes(cur)?f.filter(x=>x!==cur):[...f,cur];sv("f",f);$("fav").textContent=f.includes(cur)?"★ Saved":"☆ Save";hist()};
+function hist(){const f=ls("f")||[],r=ls("r")||[];if(!f.length&&!r.length)return;
+$("hist").innerHTML="<b>Saved:</b> "+(f.map(i=>D[i].n).join(", ")||"none")+"<br><b>Recent:</b> "+r.map(i=>D[i].n).join(", ")}
+function tog(id,fn){$(id).onclick=()=>{fn();}}
+$("b1").onclick=()=>{mode=0;$("b1").classList.add("on");$("b2").classList.remove("on");build()};
+$("b2").onclick=()=>{mode=1;$("b2").classList.add("on");$("b1").classList.remove("on");build()};
+$("b3").onclick=()=>{spin=!spin;$("b3").classList.toggle("on",spin)};
+$("b4").onclick=()=>{labels=!labels;$("b4").classList.toggle("on",labels);build()};
+const RL=["Drinking water, rain and oceans. About 60% of your body mass is water.","Bubbles in soda, dry ice used for stage fog, and CO₂ fire extinguishers.","Cooking gas (natural gas/PNG) in kitchens and biogas from farm waste.","Floor and glass cleaners, and the base chemical for making urea fertiliser.","Hand sanitiser (60–70% ethanol) and petrol blended with ethanol.","Raw material for polythene carry bags; also used to ripen bananas.","Present in petrol and used to make plastics. Toxic: use only under lab supervision.","Diluted in toilet cleaners; your stomach acid is also dilute HCl."];
+function svg2d(c){const q=c.a.map(a=>[a[1]+.3*a[3],a[2]+.15*a[3]]),xs=q.map(p=>p[0]),ys=q.map(p=>p[1]);
+const mx=Math.min(...xs),Mx=Math.max(...xs),my=Math.min(...ys),My=Math.max(...ys),W=300,H=220,s=Math.min(230/Math.max(Mx-mx,.5),160/Math.max(My-my,.5),90);
+const P=q.map(p=>[W/2+(p[0]-(mx+Mx)/2)*s,H/2-(p[1]-(my+My)/2)*s]);
+let o=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:420px;height:auto;background:#fff" xmlns="http://www.w3.org/2000/svg">`;
+c.b.forEach(([i,j,k])=>{const [x1,y1]=P[i],[x2,y2]=P[j],dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,nx=-dy/L*3,ny=dx/L*3;
+const ln=(a,b)=>`<line x1="${x1+a}" y1="${y1+b}" x2="${x2+a}" y2="${y2+b}" stroke="#333" stroke-width="2.5"/>`;o+=k===3?ln(nx*1.6,ny*1.6)+ln(0,0)+ln(-nx*1.6,-ny*1.6):k===2?ln(nx,ny)+ln(-nx,-ny):ln(0,0)});
+c.a.forEach((a,i)=>{const h=a[0]==="H",col="#"+EL[a[0]][0].toString(16).padStart(6,"0");
+o+=`<circle cx="${P[i][0]}" cy="${P[i][1]}" r="${h?9:13}" fill="${h?"#fff":col}" stroke="#333" stroke-width="1.5"/><text x="${P[i][0]}" y="${P[i][1]+4}" text-anchor="middle" font-size="${h?11:13}" font-weight="700" font-family="Arial,sans-serif" fill="${h?"#333":"#fff"}">${a[0]}</text>`});
+return o+"</svg>"}
+function setV(t){$("view").classList.toggle("hide",!t);$("d2").classList.toggle("hide",t);$("v3").classList.toggle("on",t);$("v2").classList.toggle("on",!t);if(!t)$("d2").innerHTML=svg2d(D[cur])}
+$("v3").onclick=()=>setV(true);$("v2").onclick=()=>setV(false);
+const RXT=`Hydrogen chloride|Sodium hydroxide|HCl + NaOH → NaCl + H₂O|Neutralisation|Solution warms; no other visible change. Salt water forms.|heat
+Sulfuric acid|Sodium hydroxide|H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O|Neutralisation|Strongly exothermic; the solution gets hot.|heat
+Nitric acid|Sodium hydroxide|HNO₃ + NaOH → NaNO₃ + H₂O|Neutralisation|Warm solution of sodium nitrate.|heat
+Acetic acid|Sodium hydroxide|CH₃COOH + NaOH → CH₃COONa + H₂O|Neutralisation|Vinegar smell fades as sodium acetate forms.|heat
+Hydrogen chloride|Potassium hydroxide|HCl + KOH → KCl + H₂O|Neutralisation|Warm solution of potassium chloride.|heat
+Hydrogen chloride|Calcium carbonate|2HCl + CaCO₃ → CaCl₂ + H₂O + CO₂|Acid + carbonate|Fizzing as CO₂ escapes; chalk or marble slowly dissolves.|gas
+Hydrogen chloride|Sodium bicarbonate|HCl + NaHCO₃ → NaCl + H₂O + CO₂|Acid + carbonate|Quick fizzing; the gas turns lime water milky.|gas
+Hydrogen chloride|Sodium carbonate|2HCl + Na₂CO₃ → 2NaCl + H₂O + CO₂|Acid + carbonate|Vigorous fizzing of CO₂.|gas
+Hydrogen chloride|Magnesium oxide|2HCl + MgO → MgCl₂ + H₂O|Acid + metal oxide|White powder dissolves and the solution warms. This is how antacids work.|heat
+Hydrogen chloride|Ammonia|HCl + NH₃ → NH₄Cl|Acid + base (gases)|Dense white smoke of ammonium chloride appears.|fume
+Sulfuric acid|Ammonia|H₂SO₄ + 2NH₃ → (NH₄)₂SO₄|Acid + base|Warms; makes ammonium sulfate, a fertiliser.|heat
+Sulfuric acid|Calcium carbonate|H₂SO₄ + CaCO₃ → CaSO₄ + H₂O + CO₂|Acid + carbonate|Fizzing that slows as insoluble CaSO₄ coats the solid.|gas
+Acetic acid|Sodium bicarbonate|CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂|Acid + carbonate|Strong fizzing (vinegar and baking soda).|gas
+Acetic acid|Ethanol|CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O|Esterification|With warm conc. H₂SO₄ as catalyst: sweet, fruity smell of ethyl acetate.|none
+Phenol|Sodium hydroxide|C₆H₅OH + NaOH → C₆H₅ONa + H₂O|Acid + base|Phenol dissolves as sodium phenoxide, showing it is weakly acidic.|none
+Benzene|Nitric acid|C₆H₆ + HNO₃ → C₆H₅NO₂ + H₂O|Nitration|With conc. H₂SO₄ at about 50 °C: yellow oily nitrobenzene with an almond smell.|heat
+Calcium oxide|Water|CaO + H₂O → Ca(OH)₂|Slaking|Very hot, hissing and steam; milky slaked lime forms.|heat
+Calcium oxide|Carbon dioxide|CaO + CO₂ → CaCO₃|Combination|Slow; the solid turns into chalky calcium carbonate.|none
+Sodium hydroxide|Carbon dioxide|2NaOH + CO₂ → Na₂CO₃ + H₂O|Acid gas + base|CO₂ is absorbed and the solution warms slightly.|none
+Carbon dioxide|Water|CO₂ + H₂O ⇌ H₂CO₃|Dissolving|Weak carbonic acid forms, as in fizzy drinks.|gas
+Sulfur dioxide|Water|SO₂ + H₂O ⇌ H₂SO₃|Dissolving|Acidic solution; the starting point of acid rain.|none
+Sulfur trioxide|Water|SO₃ + H₂O → H₂SO₄|Combination|Violent, fuming and very hot; makes sulfuric acid.|fume
+Ammonia|Water|NH₃ + H₂O ⇌ NH₄⁺ + OH⁻|Dissolving|Very soluble with a sharp smell; red litmus turns blue.|none
+Sodium chloride|Water|NaCl → Na⁺ + Cl⁻ (in water)|Dissolving|Crystals dissolve; the solution conducts electricity.|none
+Copper(II) sulfate|Sodium hydroxide|CuSO₄ + 2NaOH → Cu(OH)₂↓ + Na₂SO₄|Precipitation|Pale blue, jelly-like precipitate of copper(II) hydroxide.|ppt
+Calcium chloride|Sodium carbonate|CaCl₂ + Na₂CO₃ → CaCO₃↓ + 2NaCl|Precipitation|White cloudy precipitate of calcium carbonate (as in hard water).|ppt
+Hydrogen|Oxygen|2H₂ + O₂ → 2H₂O|Combustion|Needs a spark; burns with a loud pop. Lab only, with a teacher.|fire
+Hydrogen|Chlorine|H₂ + Cl₂ → 2HCl|Combination|Explosive in bright light; makes HCl gas.|fire
+Hydrogen|Nitrogen|N₂ + 3H₂ ⇌ 2NH₃|Haber process|Needs an iron catalyst, about 450 °C and high pressure; no visible change.|none
+Ethene|Hydrogen|C₂H₄ + H₂ → C₂H₆|Hydrogenation|Needs nickel catalyst and heat; the alkene becomes an alkane.|none
+Ethene|Chlorine|C₂H₄ + Cl₂ → C₂H₄Cl₂|Addition|Greenish colour of chlorine fades quickly.|none
+Methane|Chlorine|CH₄ + Cl₂ → CH₃Cl + HCl|Substitution|Needs UV light; green colour fades and HCl fumes form.|fume
+Methane|Oxygen|CH₄ + 2O₂ → CO₂ + 2H₂O|Combustion|Burns with a pale blue flame, releasing heat.|fire
+Propane|Oxygen|C₃H₈ + 5O₂ → 3CO₂ + 4H₂O|Combustion|Blue flame (LPG); yellow and sooty if air is short.|fire
+Ethanol|Oxygen|C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O|Combustion|Burns with a pale blue, almost invisible flame.|fire
+Ethyne (acetylene)|Oxygen|2C₂H₂ + 5O₂ → 4CO₂ + 2H₂O|Combustion|Extremely hot flame (used in welding); sooty in plain air.|fire
+Glucose|Oxygen|C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O|Respiration|Happens slowly in your cells and releases energy.|none
+Carbon monoxide|Oxygen|2CO + O₂ → 2CO₂|Combustion|Burns with a blue flame; CO itself is poisonous.|fire
+Hydrogen sulfide|Oxygen|2H₂S + 3O₂ → 2SO₂ + 2H₂O|Combustion|Burns with a blue flame; toxic SO₂ forms.|fire`;
+const RX=RXT.trim().split("\n").map(l=>{const [a,b,eq,t,ob,ef]=l.split("|");return{a,b,eq,t,ob,ef}});
+const ix=n=>D.findIndex(c=>c.n===n),rxFor=i=>RX.filter(r=>r.a===D[i].n||r.b===D[i].n);
+function beaker(e){const col={gas:"#8ecae6",ppt:"#9ad1ff",heat:"#f4a261",fire:"#f4a261",fume:"#d0d0d0"}[e]||"#a8dadc";
+let s=`<svg viewBox="0 0 120 130" style="width:110px;flex:none"><path d="M25 15 L25 105 Q25 115 35 115 L85 115 Q95 115 95 105 L95 15" fill="none" stroke="#889" stroke-width="3"/><rect x="28" y="55" width="64" height="58" rx="6" fill="${col}" opacity=".75"/>`;
+if(e==="gas"||e==="fume"||e==="fire")for(let i=0;i<6;i++)s+=`<circle cx="${40+i*8}" cy="100" r="${2+i%3}" fill="#fff" opacity=".85"><animate attributeName="cy" from="105" to="${e==="fume"?15:58}" dur="${1.2+i*.25}s" repeatCount="indefinite"/></circle>`;
+if(e==="ppt")for(let i=0;i<7;i++)s+=`<circle cx="${38+i*8}" cy="60" r="3" fill="#2a6fdb"><animate attributeName="cy" from="58" to="108" dur="${1.5+i*.2}s" repeatCount="indefinite"/></circle>`;
+if(e==="heat"||e==="fire")s+=`<text x="46" y="48" font-size="26">🔥</text>`;
+return s+"</svg>"}
+function mix(){const c=D[cur],l=rxFor(cur);$("mxr").innerHTML="";
+$("mxh").textContent=l.length?"Tap a chemical to mix it with "+c.n+", or choose any other from the list.":"No reactions are recorded for "+c.n+" yet. You can still choose a chemical to try.";
+$("mxc").innerHTML="";l.forEach(r=>{const p=r.a===c.n?r.b:r.a,b=document.createElement("button");b.className="g chip";b.textContent=p;b.onclick=()=>showMix(ix(p));$("mxc").appendChild(b)});
+$("mxs").innerHTML="<option value=''>Choose a chemical…</option>"+D.map((d,i)=>i===cur?"":`<option value="${i}">${d.n}</option>`).join("")}
+function showMix(j){const c=D[cur],d=D[j],a=c.n,b=d.n,r=RX.find(x=>(x.a===a&&x.b===b)||(x.a===b&&x.b===a));$("mxs").value=j;
+$("mxr").innerHTML=r?`<div class="row" style="flex-wrap:nowrap;margin-top:10px">${beaker(r.ef)}<div><b>${a} + ${b}</b><div style="font-size:18px;margin:6px 0">${r.eq}</div><div class="mu">${r.t}</div><p style="margin:6px 0 0">${r.ob}</p></div></div>`:`<p style="margin-top:10px"><b>${a} + ${b}</b><br><span class="mu">No reaction is recorded for this pair in the app. They may simply mix without reacting, or the reaction may not be added yet.</span></p>`}
+$("mxs").onchange=()=>{if($("mxs").value!=="")showMix(+$("mxs").value)};
+function rxTab(k){const n=D[k].n,l=RX.filter(r=>r.a===n||r.b===n);return l.length?"<table><tr><th>Mixed with</th><th>Reaction</th><th>Type</th><th>What you see</th></tr>"+l.map(r=>`<tr><td>${r.a===n?r.b:r.a}</td><td>${r.eq}</td><td>${r.t}</td><td>${r.ob}</td></tr>`).join("")+"</table>":"<p>No reactions are recorded for this compound in the app yet.</p>"}
+function manualMD(u){const c=D[cur];ensure(c);const cnt={};c.a.forEach(a=>cnt[a[0]]=(cnt[a[0]]||0)+1);const rx=RX.filter(r=>r.a===c.n||r.b===c.n);
+return ["# Chemistry Lab Manual","","Student: "+u.name,"College: "+(u.college||""),"Registration no.: "+u.reg,"Quiz score: "+lastSc+"/5","","## "+c.n+" ("+c.f+")","",
+"- Molar mass: "+c.m,"- Type: "+c.t,"- State: "+c.s,"- Melting point: "+c.mp,"- Boiling point: "+c.bp,"- Shape: "+c.g,"- Atoms: "+c.a.length+", bonds: "+c.b.length,"",
+"### Components",...Object.keys(cnt).map(e=>"- "+e+" ("+AN[e][1]+", atomic no. "+AN[e][0]+"): "+cnt[e]),"","### Bonds",...c.b.map(([i,j,o])=>"- "+c.a[i][0]+(i+1)+" - "+c.a[j][0]+(j+1)+": "+["","single","double","triple"][o]),"",
+"### Uses",c.u,"",...(RL[cur]?["### Real-life example",RL[cur],""]:[]),"### Chemical reactions (mixing)",...(rx.length?rx.map(r=>"- "+(r.a===c.n?r.b:r.a)+": "+r.eq+" ("+r.t+"). "+r.ob):["None recorded yet."]),"","### My observations",""].join("\n")}
+async function dlManual(kind){const st=$("dlmsg");st.textContent="Preparing your file…";
+try{if(!window.claude||!window.claude.use)throw{code:"no_runtime"};const d=await window.claude.use("downloads");
+if(!d){st.textContent="Saving files isn’t enabled in this view. Tap “Show / copy text” instead.";return}
+const u=ls("u")||{name:"",reg:"",college:""},nm="ChemLab_"+D[cur].n.replace(/[^A-Za-z0-9]/g,"")+"_"+(u.reg||"").replace(/[^A-Za-z0-9_-]/g,""),md=kind==="md";
+await d.save(md?{filename:nm+".md",data:manualMD(u)}:{filename:nm+".html",data:manualHTML(u)});
+st.textContent="Saved ✓ "+(md?"Open the .md file in any text or notes app.":"Open the file in your browser; use Print → Save as PDF if you need a PDF.")}
+catch(e){st.textContent=e&&e.code==="declined"?"Download cancelled.":"Couldn’t save ("+((e&&(e.code||e.message))||"unknown error")+"). Please tap “Show / copy text” instead."}}
+function showTxt(){const u=ls("u")||{name:"",reg:"",college:""},t=$("dtx"),m=$("dlmsg"),hint="Select the text above, then copy and paste it into Notes or Word.";t.value=manualMD(u);t.classList.remove("hide");t.focus();t.select();m.textContent=hint;
+try{navigator.clipboard.writeText(t.value).then(()=>m.textContent="Text copied. Paste it into Notes or Word.",()=>{})}catch(e){}}
+$("dl").onclick=()=>dlManual("html");$("dm").onclick=()=>dlManual("md");$("dv").onclick=showTxt;
+let sc=0,n=0,lastSc=0;
+const AN={H:[1,"Hydrogen","1.008"],C:[6,"Carbon","12.011"],N:[7,"Nitrogen","14.007"],O:[8,"Oxygen","15.999"],Cl:[17,"Chlorine","35.45"],F:[9,"Fluorine","18.998"],S:[16,"Sulfur","32.06"],P:[15,"Phosphorus","30.974"],Br:[35,"Bromine","79.904"],I:[53,"Iodine","126.904"],Na:[11,"Sodium","22.990"],K:[19,"Potassium","39.098"],Ca:[20,"Calcium","40.078"],Mg:[12,"Magnesium","24.305"],Cu:[29,"Copper","63.546"]};
+function manualHTML(u){const bt=["","Single","Double","Triple"];const th=h=>"<tr>"+h.map(x=>"<th>"+x+"</th>").join("")+"</tr>";
+const toc="";
+const secs=[cur].map(k=>{const c=D[k];ensure(c);const cnt={};c.a.forEach(a=>cnt[a[0]]=(cnt[a[0]]||0)+1);
+const comp=Object.keys(cnt).map(e=>`<tr><td>${e}</td><td>${AN[e][1]}</td><td>${AN[e][0]}</td><td>${AN[e][2]}</td><td>${cnt[e]}</td></tr>`).join("");
+const at=c.a.map((a,i)=>`<tr><td>${i+1}</td><td>${a[0]}</td><td>${a[1].toFixed(2)}</td><td>${a[2].toFixed(2)}</td><td>${a[3].toFixed(2)}</td></tr>`).join("");
+const bd=c.b.map(([i,j,o])=>{const A=c.a[i],B=c.a[j];return `<tr><td>${A[0]}${i+1} – ${B[0]}${j+1}</td><td>${bt[o]}</td><td>${Math.hypot(A[1]-B[1],A[2]-B[2],A[3]-B[3]).toFixed(2)}</td></tr>`}).join("");
+const pr=[["Molar mass",c.m],["Type",c.t],["State (room temp)",c.s],["Melting point",c.mp],["Boiling point",c.bp],["Shape / bond angle",c.g],["Total atoms",c.a.length],["Total bonds",c.b.length]].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("");
+return `<section id="c${k}"><h2>${c.n} — ${c.f}</h2><h3>Properties</h3><table>${pr}</table>
+<h3>2D structure</h3>${svg2d(c)}<h3>Components (elements)</h3><table>${th(["Symbol","Element","Atomic no.","Atomic mass","Count"])}${comp}</table>
+<h3>Atoms &amp; 3D coordinates (Å, approx.)</h3><table>${th(["Atom #","Element","x","y","z"])}${at}</table>
+<h3>Bonds</h3><table>${th(["Bond","Type","Length (Å, approx.)"])}${bd}</table>
+<h3>Uses &amp; fun fact</h3><p><b>Uses:</b> ${c.u}</p><p><b>Did you know?</b> ${c.x}</p>
+${RL[k]?"<p><b>Real-life example:</b> "+RL[k]+"</p>":""}<h3>Chemical reactions (mixing)</h3>${rxTab(k)}<h3>My observations</h3><div class="box"></div></section>`}).join("");
+const dt=new Date().toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"});
+return `<!DOCTYPE html><title>Chemistry Lab Manual – ${u.name}</title><style>
+body{font-family:Georgia,serif;color:#111;max-width:800px;margin:0 auto;padding:24px;line-height:1.5}
+h1{margin:0 0 4px}h2{border-bottom:2px solid #0f7b6c;padding-bottom:4px;margin-top:0}h3{margin:16px 0 6px;color:#0f7b6c;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #bbb;padding:5px 8px;text-align:left}th{background:#e8f3f1}
+.cov{border:2px solid #0f7b6c;border-radius:10px;padding:16px;margin-bottom:24px}.box{height:90px;border:1px dashed #888;border-radius:6px}
+section{page-break-before:always;padding-top:8px}@media print{body{padding:0}}</style>
+
+<div class="cov"><h1>Chemistry Lab Manual</h1><p>Generated with Chem Lab</p>
+<table><tr><td><b>Student name</b></td><td>${u.name}</td></tr><tr><td><b>College</b></td><td>${u.college||""}</td></tr><tr><td><b>Registration no.</b></td><td>${u.reg}</td></tr><tr><td><b>Date</b></td><td>${dt}</td></tr><tr><td><b>Quiz score</b></td><td>${lastSc} / 5</td></tr><tr><td><b>Compound</b></td><td>${D[cur].n} (${D[cur].f})</td></tr></table></div>
+${secs}`}
+async function dlOldUnused(){const st=$("dlmsg");try{const d=await window.claude.use("downloads");if(!d){st.textContent="Download isn’t available in this view.";return}
+const u=ls("u")||{name:"",reg:""};await d.save({filename:"ChemLab_"+D[cur].n.replace(/[^A-Za-z0-9]/g,"")+"_"+u.reg.replace(/[^A-Za-z0-9_-]/g,"")+".html",data:manualHTML(u)});
+st.textContent="Saved ✓ Open the file and choose Print → Save as PDF if you need a PDF."}catch(e){st.textContent=e&&e.code==="declined"?"Download cancelled.":"Couldn’t save the file in this view."}}
+function quiz(){if(n>=5){lastSc=sc;const pb=ls("best")||0,nb=sc>pb;if(nb)sv("best",sc);$("qz").innerHTML=`<p>Quiz complete! Score: <b>${sc}/5</b> ${sc===5?"🏆":"🎉"}</p><p class="mu">${nb?"New personal best!":"Personal best: "+pb+"/5"}</p><p class="mu">Your score will be added to your lab manual.</p><div class="row"><button class="g" id="qs">Play again</button></div>`;$("qs").onclick=()=>{sc=0;n=0;quiz()};return}
+const k=Math.floor(Math.random()*D.length),ask=Math.random()<.5||k>7;let o=[k];while(o.length<4){const x=Math.floor(Math.random()*D.length);if(!o.includes(x))o.push(x)}
+o.sort(()=>Math.random()-.5);
+$("qz").innerHTML=`<p class="mu">Question ${n+1} of 5</p><p><b>${ask?"Which compound has the formula "+D[k].f+"?":"Which compound has this shape: "+D[k].g+"?"}</b></p>`;
+o.forEach(i=>{const b=document.createElement("button");b.className="g opt";b.textContent=D[i].n;
+b.onclick=()=>{const right=ask?i===k:D[i].g===D[k].g;if(right)sc++;b.className="opt "+(right?"ok":"bad");n++;setTimeout(quiz,900)};$("qz").appendChild(b)})}
+$("qs").onclick=quiz;
+/* ---- v2 additions ---- */
+let stF="";
+function setPal(p){document.documentElement.dataset.pal=p;document.querySelectorAll("#pal i").forEach(i=>i.classList.toggle("on",i.dataset.p===p));sv("pal",p)}
+document.querySelectorAll("#pal i").forEach(i=>i.onclick=()=>setPal(i.dataset.p));
+setPal(ls("pal")||"ocean");
+document.querySelectorAll(".sf").forEach(b=>b.onclick=()=>{stF=b.dataset.s;document.querySelectorAll(".sf").forEach(x=>x.classList.toggle("on",x===b));chips()});
+$("rnd").onclick=()=>{let k;do{k=Math.floor(Math.random()*D.length)}while(k===cur);pick(k);window.scrollTo({top:$("cn").getBoundingClientRect().top+scrollY-80,behavior:"smooth"})};
+const num=s=>{const m=String(s).replace(/−/g,"-").match(/-?\d+(\.\d+)?/);return m?+m[0]:null};
+function tempUI(){const c=D[cur],T=+$("tmp").value,mp=num(c.mp),bp=num(c.bp);let s,n="";
+$("tmv").textContent=T+" °C";
+if(mp===null&&bp===null){s="❓ Unknown";n="No melting or boiling point recorded for this compound."}
+else if(bp!==null&&T>=bp){s="💨 Gas";n="Above its boiling point ("+bp+" °C)."}
+else if(mp!==null&&T<mp){s="🧊 Solid";n="Below its melting point ("+mp+" °C)."}
+else if(mp===null){s="🧊/💧 Solid or liquid";n="Below its boiling point ("+bp+" °C); melting point not recorded."}
+else if(bp===null){s="💧 Liquid";n="Above its melting point ("+mp+" °C); it decomposes or sublimes rather than boiling normally."}
+else{s="💧 Liquid";n="Between its melting point ("+mp+" °C) and boiling point ("+bp+" °C)."}
+$("tms").textContent=s;$("tmn").textContent=n+" Room temperature: "+c.s+"."}
+$("tmp").oninput=tempUI;
+function molUI(src){const c=D[cur],M=parseFloat(c.m);$("mmm").textContent=M+" g/mol";let mol;
+if(src==="g"){const g=parseFloat($("mg").value);if(isNaN(g)){$("mm").value="";$("mnum").textContent="—";return}mol=g/M;$("mm").value=+mol.toPrecision(5)}
+else{mol=parseFloat($("mm").value);if(isNaN(mol)){$("mg").value="";$("mnum").textContent="—";return}$("mg").value=+(mol*M).toPrecision(5)}
+$("mnum").textContent=(mol*6.022e23).toExponential(3).replace("e+"," × 10^")}
+$("mg").oninput=()=>molUI("g");$("mm").oninput=()=>molUI("m");
+function compUI(){const c=D[cur],m={};c.a.forEach(a=>m[a[0]]=(m[a[0]]||0)+ +AN[a[0]][2]);const tot=Object.values(m).reduce((x,y)=>x+y,0);
+const es=Object.keys(m).sort((x,y)=>m[y]-m[x]),col=e=>"#"+EL[e][0].toString(16).padStart(6,"0");
+$("cmp").innerHTML='<div class="bar">'+es.map(e=>`<span style="width:${m[e]/tot*100}%;background:${col(e)};${e==="H"?"box-shadow:inset 0 0 0 1px #8886":""}" title="${e}"></span>`).join("")+"</div>"+es.map(e=>`<div class="row" style="justify-content:space-between"><span><span style="color:${col(e)};${e==="H"?"filter:drop-shadow(0 0 1px #888)":""}">●</span> ${AN[e][1]} (${e})</span><b>${(m[e]/tot*100).toFixed(1)}%</b></div>`).join("")}
+function cmpUI(){const sel=$("cps"),keep=sel.value;sel.innerHTML="<option value=''>Choose a compound to compare with "+D[cur].n+"…</option>"+D.map((d,i)=>i===cur?"":`<option value="${i}">${d.n} (${d.f})</option>`).join("");if(keep!==""&&+keep!==cur)sel.value=keep;cmpShow()}
+function cmpShow(){const v=$("cps").value;if(v===""){$("cpr").innerHTML="";return}const a=D[cur],b=D[+v];ensure(b);
+const rows=[["Formula",a.f,b.f],["Molar mass",a.m,b.m],["Type",a.t,b.t],["State",a.s,b.s],["Melting point",a.mp,b.mp],["Boiling point",a.bp,b.bp],["Atoms",a.a.length,b.a.length],["Bonds",a.b.length,b.b.length]];
+$("cpr").innerHTML="<table><tr><th></th><th>"+a.n+"</th><th>"+b.n+"</th></tr>"+rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")+"</table>"}
+$("cps").onchange=cmpShow;
+function extras(){compUI();tempUI();$("mg").value="";$("mm").value="";molUI("g");cmpUI()}
+const _pick=pick;pick=function(i){_pick(i);extras()};
+const u=ls("u");if(u&&u.name&&u.college)showApp(u);
+</script>
+
+</body></html>
